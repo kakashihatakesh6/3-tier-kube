@@ -25,10 +25,13 @@ spec:
       - name: ecr-registry-secret
       containers:
       - name: frontend
-        image: 407622020962.dkr.ecr.us-east-1.amazonaws.com/frontend:latest
+        image: 573862273701.dkr.ecr.ap-south-1.amazonaws.com/three-tier-frontend:latest
         imagePullPolicy: Always
         env:
           - name: REACT_APP_BACKEND_URL
-            value: "http://backend.amanpathakdevops.study/api/tasks"
+            value: http://api.nikhildasar.info/api/tasks
+        #    value: "http://k8s-threetie-mainlb-73c240e86c-1719854987.ap-south-1.elb.amazonaws.com/api/tasks"
+        #    value: "http://api:3500/api/tasks"
+        #    value: "http://backend.amanpathakdevops.study/api/tasks"
         ports:
         - containerPort: 3000

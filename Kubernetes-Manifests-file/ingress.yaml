@@ -4,13 +4,14 @@ metadata:
   name: mainlb
   namespace: three-tier
   annotations:
+    alb.ingress.kubernetes.io/subnets: subnet-0b6653a168b2d0a91, subnet-07e325bb7936a1353
     alb.ingress.kubernetes.io/scheme: internet-facing
     alb.ingress.kubernetes.io/target-type: ip
     alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}]'
 spec:
   ingressClassName: alb
   rules:
-    - host: backend.amanpathakdevops.study
+    - host: api.nikhildasar.info
       http:
         paths:
           - path: /api
